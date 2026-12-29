@@ -1,5 +1,9 @@
 # HOUSE OF AVALANCHE — the house cracks and tilts under every stone
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/ARlo9812/house-of-avalanche/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/ARlo9812/house-of-avalanche/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
 A complete curling game for the make.fun bounty "Make the best curling game"
 (https://make.fun/bounty/best-curling-game-20261228-2125), playable offline in a
 desktop browser from `game/index.html`. No network requests, no libraries; all
