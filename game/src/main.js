@@ -72,26 +72,34 @@ function startEnd() {
   g.turn = g.turn === 'you' ? 'rival' : 'you'; // nextTurn flips to starter
   nextTurn();
 }
-// Hero preset: mid-end, house packed with 15 stones, your last stone
-// sliding in big in the foreground, lake already cracked and tilting.
+// Hero preset: the avalanche moment. A takeout has just smashed the pack:
+// fifteen stones are sliding at once down the tilting slab, shards flying,
+// and your last stone charges in huge in the foreground, sweepers driving.
 function heroScene() {
   g.end = 3; g.score = { you: 4, rival: 3 }; g.hammer = 'you';
   g.left = { you: 0, rival: 1 }; g.rivalName = RIVALS[3].name;
+  // [team, dx, dy, vx, vy] — every stone in motion, pack colliding at the button
   const spots = [
-    ['rival', 0, -6], ['you', 52, 30], ['rival', -58, 42], ['you', 96, -52], ['rival', -104, -64],
-    ['you', 128, 66], ['rival', -140, 30], ['you', 30, -118], ['rival', -34, 128], ['you', 158, -18],
-    ['rival', -166, -96], ['you', 74, 128], ['rival', 150, 118], ['you', -128, 116], ['rival', -300, -30], ['you', -262, 96],
+    ['rival', -8, -14, 130, 62], ['you', 58, 26, 96, 88], ['rival', -66, 34, -88, 96],
+    ['you', 104, -58, 150, -30], ['rival', -112, -70, -140, -64], ['you', 138, 72, 118, 104],
+    ['rival', -150, 26, -168, 58], ['you', 34, -126, 62, -118], ['rival', -40, 136, -54, 142],
+    ['you', 168, -24, 176, 22], ['rival', -178, -104, -150, -92], ['you', 84, 140, 88, 150],
+    ['rival', 158, 126, 140, 118], ['you', -140, 124, -118, 128], ['rival', -238, -44, -196, 30],
+    ['you', -216, 84, 210, -38],
   ];
-  for (const [team, dx, dy] of spots)
-    g.stones.push({ x: HOUSE.x + dx, y: HOUSE.y + dy, vx: 0, vy: 0, team, spin: 0, live: true, angle: rng() * 3, trail: [] });
-  const hero = { x: 360, y: 512, vx: 210, vy: -46, team: 'you', spin: 1, live: true, angle: .4, hero: true, swept: true,
-    trail: Array.from({ length: 26 }, (_, i) => ({ x: 360 - i * 12, y: 512 + i * 3 })) };
+  for (const [team, dx, dy, vx, vy] of spots) {
+    const x = HOUSE.x + dx, y = HOUSE.y + dy;
+    g.stones.push({ x, y, vx, vy, team, spin: vx > 0 ? 1 : -1, live: true, angle: rng() * 3,
+      trail: Array.from({ length: 9 }, (_, i) => ({ x: x - vx * i * .04, y: y - vy * i * .04 })) });
+  }
+  const hero = { x: 372, y: 502, vx: 330, vy: -88, team: 'you', spin: 1, live: true, angle: .4, hero: true, swept: true,
+    trail: Array.from({ length: 30 }, (_, i) => ({ x: 372 - i * 13, y: 502 + i * 4.2 })) };
   g.stones.push(hero);
   g.cracks = [];
-  for (const [x, y, imp] of [[HOUSE.x - 40, HOUSE.y + 30, 150], [HOUSE.x + 90, HOUSE.y - 70, 120], [HOUSE.x - 170, HOUSE.y - 20, 100]]) addCrack(x, y, imp);
-  g.tiltDeg = 7.4; g.tilt = { x: 15, y: 17 };
+  for (const [x, y, imp] of [[HOUSE.x - 30, HOUSE.y + 10, 190], [HOUSE.x + 110, HOUSE.y - 80, 150], [HOUSE.x - 180, HOUSE.y - 30, 130], [430, 560, 120]]) addCrack(x, y, imp);
+  g.tiltDeg = 9.6; g.tilt = { x: 19, y: 21 };
   g.phase = 'slide'; g.sweeping = true;
-  banner('LAST STONE — THE HOUSE IS CRACKING, THE PACK IS SLIDING', 999999);
+  banner('LAST STONE — AVALANCHE IN THE HOUSE', 999999);
   const sc = scoreEnd(g.stones); g.stones.forEach(s => s.shot = s === sc.shot);
 }
 function ladderScene() {
